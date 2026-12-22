@@ -2,6 +2,9 @@ package com.notification.Service.service;
 
 import com.notification.Service.consumer.IncidentEventConsumer;
 import com.notification.Service.event.IncidentCreatedEvent;
+import com.notification.Service.notification.EmailNotificationChannel;
+import com.notification.Service.notification.NotificationChannel;
+import com.notification.Service.notification.NotificationRouter;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -10,6 +13,13 @@ import org.springframework.stereotype.Service;
 public class NotificationService {
 
     private static final Logger logger = LoggerFactory.getLogger(NotificationService.class);
+
+    private final NotificationRouter notificationRouter;
+
+    public NotificationService(NotificationRouter notificationRouter) {
+        this.notificationRouter = notificationRouter;
+    }
+
 
     public void receiveEventDetails(IncidentCreatedEvent event) {
             logger.info("received event with details ::" + event);
@@ -23,6 +33,8 @@ public class NotificationService {
             } else if (event.severity().equals("LOW")) {
                 logger.info("low priority notifcation received with details ::" + event);
             }
+               notificationRouter.sendNotification(event);
+            logger.info("email notification sent with event details ...");
         }
 
 

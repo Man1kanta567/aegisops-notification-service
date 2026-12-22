@@ -3,6 +3,19 @@ spring:
   application:
     name: NotificationService
 
+  mail:
+    recipient: ${RECEPIENT_MAIL}
+    host: smtp.gmail.com
+    port: 587
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_APP_PASSWORD}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
   kafka:
     bootstrap-servers: localhost:9092
     consumer:
@@ -14,6 +27,22 @@ spring:
         spring.json.use.type.headers: false
         spring.json.value.default.type: com.notification.Service.event.IncidentCreatedEvent
         spring.json.trusted.packages: com.notification.Service.event
+
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/aegisops_notification
+    username: aegisops
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+
+fcm:
+  device-token: ${FCM_DEVICE_TOKEN}
+
 
 server:
   port: 8995
